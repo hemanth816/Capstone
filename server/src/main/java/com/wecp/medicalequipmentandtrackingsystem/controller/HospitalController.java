@@ -15,38 +15,122 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
-
+@RestController
 public class HospitalController {
 
+    @Autowired
+    HospitalService hospitalService;
+
+    @Autowired
+    EquipmentService equipmentService;
+
+    @Autowired
+    MaintenanceService maintenanceService;
+
+    @Autowired
+    OrderService orderService;
+
+    // create hospital and return the created hospital with status code 201 = CREATED;
     @PostMapping("/api/hospital/create")
     public ResponseEntity<Hospital> createHospital(@RequestBody Hospital hospital) {
-        // create hospital and return the created hospital with status code 201 = CREATED;
+        try{
+            return new ResponseEntity<>(hospitalService.addHospital(hospital), HttpStatus.CREATED);
+        }
+        catch(RuntimeException e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
     }
 
+    
+    // return all hospitals with response code = 200 ok
     @GetMapping("/api/hospitals")
     public ResponseEntity<List<Hospital>> getAllHospitals() {
-        // return all hospitals with response code = 200 ok
+        try{
+            return new ResponseEntity<>(hospitalService.getAllHospitals(), HttpStatus.OK);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        
     }
 
+    // add equipment to the hospital and return the added equipment with status code 201 = CREATED;
     @PostMapping("/api/hospital/equipment")
     public ResponseEntity<Equipment> addEquipment(@RequestParam Long hospitalId, @RequestBody Equipment equipment) {
-        // add equipment to the hospital and return the added equipment with status code 201 = CREATED;
+        
+        Hospital currentHospital=null;
+        try {
+            // currentHospital = hospitalService.getHospitalById(hospitalId);
+            // if(currentHospital==null){
+            //     return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            // }
+            return new ResponseEntity<>(equipmentService.createEquipment(hospitalId, equipment), HttpStatus.CREATED);
+        } 
+        catch (RuntimeException e) {
+           return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+         }
+
     }
 
+    // return all equipments of hospital with response code = 200 OK
     @GetMapping("/api/hospital/equipment/{hospitalId}")
     public ResponseEntity<List<Equipment>> getAllEquipmentsOfHospital(@PathVariable Long hospitalId) {
-        // return all equipments of hospital with response code = 200 OK
+        try{
+            return new ResponseEntity<>(equipmentService.getAllHospitals(hospitalId), HttpStatus.OK);
+        }
+        catch(RuntimeException e){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
+    // schedule maintenance for the equipment and return the scheduled maintenance with status code 201 = CREATED;
     @PostMapping("/api/hospital/maintenance/schedule")
-    public ResponseEntity<Maintenance> scheduleMaintenance
-            (@RequestParam Long equipmentId, @RequestBody Maintenance maintenance) {
-        // schedule maintenance for the equipment and return the scheduled maintenance with status code 201 = CREATED;
+    public ResponseEntity<Maintenance> scheduleMaintenance(@RequestParam Long equipmentId, @RequestBody Maintenance maintenance) {
+        try{
+            Equipment equipmentForMaintenance = equipmentService.getEquipmentById(equipmentId);
+            if(equipmentForMaintenance==null){
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            return new ResponseEntity<>(maintenanceService.createMaintenance(equipmentId, maintenance), HttpStatus.CREATED);
+        }
+        catch(RuntimeException e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch (Exception e){
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
+    // place order for the equipment and return the placed order with status code 201 = CREATED;
     @PostMapping("/api/hospital/order")
     public ResponseEntity<Order> placeOrder(@RequestParam Long equipmentId, @RequestBody Order order) {
-        // place order for the equipment and return the placed order with status code 201 = CREATED;
+        try{
+            Equipment equipmentToOrder = equipmentService.getEquipmentById(equipmentId);
+            if(equipmentToOrder==null){
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            
+            return new ResponseEntity<>(orderService.placeeeOrder(equipmentId, order),HttpStatus.CREATED);
+        }
+        catch(RuntimeException e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+       
     }
 }

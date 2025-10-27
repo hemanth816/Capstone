@@ -7,7 +7,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-
-public interface EquipmentRepository {
+@Repository
+public interface EquipmentRepository extends JpaRepository<Equipment, Long>{
     // extent jpa repository and add custom methods if needed
+    List<Equipment> findAllByHospitalId(Long hospitalId);
 }

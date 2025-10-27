@@ -1,0 +1,105 @@
+POST http://localhost:5000/api/hospital/create
+Content-Type: application/json
+//Authorization: Bearer realm
+
+{
+    "name" : "KIMS",
+    "location": "Chennai"
+    
+}
+
+
+###
+GET http://localhost:5000/api/hospitals
+Content-Type: application/json
+
+
+
+###
+POST http://localhost:5000/api/hospital/create
+Content-Type: application/json
+
+{
+    "name": "jo",
+    "location": "Coimbatore"
+   
+}
+
+###
+GET http://localhost:5000/api/technician/maintenance
+Content-Type: application/json
+
+
+###
+POST http://localhost:5000/api/hospital/create
+Content-Type: application/json
+
+{
+    "name" : "SaiLO",
+    "location" : "Chennai"
+}
+
+###
+POST http://localhost:5000/api/hospital/create
+Content-Type: application/json
+
+{
+    "name" : "Cosmommnnjj",
+    "location" : "Assam"
+}
+
+###
+POST  http://localhost:5000/api/hospital/equipment/?
+Content-Type: application/json
+
+{
+    "name":"bench",
+    "description": "rdctfvygbh",
+    "hospital" :{
+        "hospitalId" :3
+    }
+    //"hospital_id" : 3
+}
+
+###
+POST http://localhost:5000/api/hospital/equipment?hospitalId=4
+Content-Type: application/json
+
+{
+    "name": "e6y",
+    "description": "tough"
+}
+
+###
+POST http://localhost:5000/api/hospital/equipment
+Content-Type: application/json
+
+{
+    "name": "Bench",
+    "description": "For waiting area",
+    "hospital" :{
+        "id" :3
+    }
+}
+
+
+###
+POST http://localhost:5000/api/hospital/equipment?hospitalId=3
+Content-Type: application/json
+
+{
+    "name" : "EwwwU6",
+    "description" : "Some1"
+}
+
+
+###
+GET  http://localhost:5000/api/hospitals
+//Content-Type: application/json
+
+###
+GET http://localhost:5000/api/hospitals
+Accept: application/json
+
+###
+GET http://localhost:5000/api/hospital/equipment/3
